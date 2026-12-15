@@ -1,0 +1,12 @@
+# Private notes: not published with the repository
+FEATURES.md
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Packaged builds
+*.zip

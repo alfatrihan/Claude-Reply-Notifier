@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root { --accent: #D97757; --accent-soft: rgba(217,119,87,.22); --bg: #17171a; --ink: #f4f4f6; --muted: #8e8e97; --track: #34343a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); }
+    body {
+      width: 290px; padding: 16px 18px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--ink);
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .title { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+    .status { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #5a5a62; transition: background .25s ease; }
+    .on .dot { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .switch {
+      position: relative; flex: none; width: 46px; height: 26px; padding: 0; border: none; border-radius: 999px;
+      background: var(--track); cursor: pointer; outline: none; transition: background .3s ease;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.35); transition: background .3s ease, box-shadow .3s ease;
+    }
+    .switch:hover { box-shadow: inset 0 1px 2px rgba(0,0,0,.35), 0 0 0 4px rgba(255,255,255,.04); }
+    .switch[aria-checked="true"]:hover { box-shadow: 0 0 0 4px var(--accent-soft); }
+    .switch[aria-checked="true"] { background: var(--accent); }
+    .switch .knob {
+      position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.4);
+      transition: transform .3s cubic-bezier(.34,1.4,.64,1);
+    }
+    .switch[aria-checked="true"] .knob { transform: translateX(20px); }
+    .switch:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+    .desc {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #26262b;
+      font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="row" id="card">
+    <div>
+      <div class="title">Claude Reply Notifier</div>
+      <div class="status"><span class="dot"></span><span id="state">Loading</span></div>
+    </div>
+    <button id="power" class="switch" role="switch" aria-label="Claude Reply Notifier" aria-checked="true"><span class="knob"></span></button>
+  </div>
+  <div class="desc">Plays a sound when Claude finishes replying.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
